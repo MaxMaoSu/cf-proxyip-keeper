@@ -1,0 +1,11 @@
+{
+  "name": "cf-proxyip-keeper",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Worker that maintains verified official Cloudflare proxyIP addresses per region in Huawei Cloud DNS",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "live-probe": "node scripts/live-probe.mjs"
+  }
+}

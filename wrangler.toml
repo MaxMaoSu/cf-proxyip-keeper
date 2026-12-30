@@ -1,0 +1,23 @@
+name = "cf-proxyip-keeper"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[triggers]
+# 每 10 分钟一轮：每轮复测 2 个地区的 5 个地址，并给最缺 IP 的地区补 1 批
+crons = ["*/10 * * * *"]
+
+[[kv_namespaces]]
+binding = "STATE"
+id = "00000000000000000000000000000000" # 改成 `wrangler kv namespace create STATE` 返回的 id
+
+[vars]
+# 你托管在华为云 DNS 的域名后缀；记录名是 <region>.<RECORD_SUFFIX> 与 *.<RECORD_SUFFIX>
+RECORD_SUFFIX = "proxyip.example.com"
+# 华为云云解析公网域名的 zone_id
+ZONE_ID = "00000000000000000000000000000000"
+# 探测 TLS 握手使用的 SNI，必须是一个真实托管在 Cloudflare 上的域名
+PROBE_HOSTNAME = "www.cloudflare.com"
+# A 记录 TTL（秒）
+TTL = "120"
+# 单轮最多再试多少个新候选 IP
+MAX_FILL_PROBES = "12"
